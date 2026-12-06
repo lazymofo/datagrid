@@ -2134,10 +2134,10 @@ class lazy_mofo{
 
             // delete files
             if(mb_strlen($this->get_upload_path() ?? '') > 0)
-                @unlink($this->get_upload_path() . "/$val");
+                @unlink($this->get_upload_path() . "/" . basename($val));
 
             if(mb_strlen($this->get_thumb_path() ?? '') > 0)
-                @unlink($this->get_thumb_path() . "/$val");
+                @unlink($this->get_thumb_path() . "/" . basename($val));
                     
             // empty field now that file is deleted
             $sql = "update `$table_name` set `$column_name` = null where `$identity_name` = :identity_id;";
